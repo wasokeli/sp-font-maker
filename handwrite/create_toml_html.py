@@ -1,5 +1,5 @@
 # Handles 4 things:
-# 1. Create a .toml to submit to ilo-Linku/sona/fonts/metadata
+# 1. Create a .toml to submit to ilo-Linku/sona/fonts
 # 2. Add a line to `wasokeli/wasokeli.github.io/sp-font-maker/generate all fonts.bat`
 # 3. Create the web page for previewing the font
 # 4. Preview how the font will look with the ilo Linku renderer. (Currently not working
@@ -59,8 +59,8 @@ def create_toml_html(
         # If the user has ilo Linku's "sona" repo on their local machine, put the .toml
         # in there for easy updating.
         # Two folders up from /wasokeli.github.io/sp-font-maker/:
-        two_levels_up = f"{out_dir}..{s}..{s}sona{s}fonts{s}metadata"
-        one_level_up = f"{out_dir}..{s}sona{s}fonts{s}metadata"
+        two_levels_up = f"{out_dir}..{s}..{s}sona{s}fonts"
+        one_level_up = f"{out_dir}..{s}sona{s}fonts"
         sona_repo_path = ""
         if os.path.isdir(two_levels_up):
             sona_repo_path = two_levels_up
@@ -94,13 +94,11 @@ def create_toml_html(
                     f"\nOpening ilo Linku .TOML for editing. To skip, add `--not-new`.\n"
                 )
         ilo_linku_toml_file = open(ilo_linku_toml_file_path, "w", encoding="utf-8")
-        ilo_linku_toml_file.write(f"""#:schema ../../api/generated/v2/font.json
-
-# To submit your font to ilo Linku, for use with the Discord `/sitelenpona` command:
+        ilo_linku_toml_file.write(f"""# To submit your font to ilo Linku, for use with the Discord `/sitelenpona` command:
 # 1. Upload your font to a website, like GitHub or Neocities
 # 2. Add the URL to your .TTF file at the bottom of this .TOML file
 # 3. Fill out the rest of this .TOML file. If you don't have a repo or a webpage, leave those blank
-# 4. Submit the .TOML to this page: https://github.com/lipu-linku/sona/tree/main/fonts/metadata
+# 4. Submit the .TOML to this page: https://github.com/lipu-linku/sona/tree/main/fonts
 # 5. Ask for help if you need it! Join the Linku Discord, or make a GitHub Issue on lipu-linku/sona.
 
 id        = "{filename_stripped.replace("-", " ")}"
